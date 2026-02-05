@@ -1,4 +1,5 @@
 import { type FC, type JSX } from "react";
+import SessionsList from "../components/Sessions/SessionsList.tsx";
 import { SESSIONS } from "../dummy-sessions.ts";
 
 const SessionsPage: FC = (): JSX.Element => {
@@ -12,7 +13,7 @@ const SessionsPage: FC = (): JSX.Element => {
           you!
         </p>
       </header>
-      {/* Todo: Output list of sessions */}
+      <SessionsList sessions={SESSIONS} />
     </main>
   );
 };

@@ -1,12 +1,14 @@
 import { type FC, type JSX } from "react";
 import { Outlet } from "react-router";
+import SessionsContextProvider from "../store/SessionsContextProvider";
+import MainHeader from "../components/Navigation/MainHeader";
 
 const Root: FC = (): JSX.Element => {
   return (
-    <>
-      {/* Todo: Add Header */}
+    <SessionsContextProvider>
+      <MainHeader />
       <Outlet />
-    </>
+    </SessionsContextProvider>
   );
 };
 

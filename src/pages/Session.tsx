@@ -1,10 +1,13 @@
-import { type FC, type JSX } from "react";
+import { type FC, type JSX, useState } from "react";
 import { useParams } from "react-router";
 import { SESSIONS } from "../dummy-sessions.ts";
 import type { RouteParam } from "../types/data-types.ts";
+import Button from "../components/UI/Button.tsx";
+import BookSession from "../components/Sessions/BookSession.tsx";
 
 const SessionPage: FC = (): JSX.Element => {
   const params = useParams<RouteParam>();
+  const [isBooking, setIsBooking] = useState<boolean>(false);
 
   const sessionId = params.id;
   const loadedSession = SESSIONS.find((session) => session.id === sessionId);
@@ -17,8 +20,14 @@ const SessionPage: FC = (): JSX.Element => {
     );
   }
 
+  const handleStartBooking = (): void => setIsBooking(true);
+  const handleStopBooking = (): void => setIsBooking(false);
+
   return (
     <main id="session-page">
+      {isBooking && (
+        <BookSession session={loadedSession} onDone={handleStopBooking} />
+      )}
       <article>
         <header>
           <img src={loadedSession.image} alt={loadedSession.title} />
@@ -32,7 +41,7 @@ const SessionPage: FC = (): JSX.Element => {
               })}
             </time>
             <p>
-              {/* Todo: Add button that opens "Book Session" dialog / modal */}
+              <Button onClick={handleStartBooking}>Book Session</Button>
             </p>
           </div>
         </header>
